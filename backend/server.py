@@ -456,8 +456,12 @@ async def get_store_owner_dashboard(current_user: User = Depends(get_store_owner
                 "created_at": rating_data["created_at"]
             })
     
+    # Parse store data to remove MongoDB ObjectId issues
+    store_data = parse_from_mongo(store)
+    store_obj = Store(**store_data)
+    
     return {
-        "store": store,
+        "store": store_obj.dict(),
         "average_rating": store["average_rating"],
         "total_ratings": store["total_ratings"],
         "user_ratings": user_ratings
